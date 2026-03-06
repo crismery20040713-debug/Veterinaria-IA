@@ -1,0 +1,193 @@
+/* Paleta morada/lila inspirada en la imagen proporcionada */
+:root {
+    --lavanda-claro:   #f0e8ff;    /* ~ más claro #E0D7FF */
+    --lila-suave:      #d7c3ff;    /* ~ #D4C2FF */
+    --lila-medio:      #b19cd9;    /* ~ #B19CD9 */
+    --morado-medio:    #967bb6;    /* ~ #9678B6 */
+    --morado-intenso:  #7c5a9e;    /* ~ #7C5A9E */
+    --morado-oscuro:   #5c3f7e;    /* ~ #5C3F7E */
+    --morado-profundo: #4a2c6a;    /* más oscuro para contraste */
+
+    --texto-principal: #2d1b47;    /* texto oscuro sobre fondos claros */
+    --texto-claro:     #f8f5ff;    /* texto claro sobre fondos oscuros */
+    --acento-suave:    #c9a0ff;    /* para hover / detalles */
+}
+
+/* Reset básico y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--lavanda-claro);
+    color: var(--texto-principal);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--morado-medio) !important;
+    box-shadow: 0 2px 10px rgba(76, 29, 149, 0.25);
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--texto-claro) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--acento-suave) !important;
+}
+
+/* Sección Inicio */
+#inicio {
+    background: linear-gradient(135deg, var(--lila-suave) 0%, var(--morado-medio) 100%);
+    color: var(--texto-claro);
+    padding-top: 120px;
+    padding-bottom: 80px;
+}
+
+#inicio h1 {
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.btn-secondary {
+    background-color: var(--acento-suave);
+    border-color: var(--acento-suave);
+    color: var(--morado-profundo);
+    font-weight: bold;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: var(--morado-intenso);
+}
+
+/* Cards generales */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.18);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(108, 92, 231, 0.28);
+}
+
+/* Títulos de secciones */
+h2 {
+    color: var(--morado-intenso);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+    margin-bottom: 2.5rem;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, var(--lila-medio), var(--morado-medio));
+    border-radius: 2px;
+}
+
+/* Efecto heartbeat en fotos de clientes */
+.heartbeat {
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+}
+
+/* Borde arcoíris suave (versión morada) */
+.rainbow-border {
+    position: relative;
+    border: 3px solid transparent;
+    background: 
+        linear-gradient(white, white) padding-box,
+        linear-gradient(90deg, 
+            var(--lila-suave), 
+            var(--morado-medio), 
+            var(--morado-intenso), 
+            var(--morado-oscuro)
+        ) border-box;
+    background-origin: border-box;
+}
+
+.rainbow-border:hover {
+    background: 
+        linear-gradient(white, white) padding-box,
+        linear-gradient(45deg, 
+            var(--acento-suave), 
+            var(--lila-medio), 
+            var(--morado-medio), 
+            var(--morado-intenso)
+        ) border-box;
+}
+
+/* Contacto */
+#contacto .card {
+    background: linear-gradient(145deg, #ffffff, #f5f0ff);
+}
+
+.btn-success {  /* WhatsApp */
+    background-color: #25D366;
+    border-color: #25D366;
+}
+
+.btn-success:hover {
+    background-color: #20b058;
+}
+
+/* Footer */
+footer {
+    background-color: var(--morado-profundo);
+    color: var(--texto-claro);
+}
+
+footer a {
+    color: var(--acento-suave);
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* Responsividad básica */
+@media (max-width: 768px) {
+    #inicio {
+        padding-top: 100px;
+        padding-bottom: 60px;
+    }
+    
+    .carousel-control-prev,
+    .carousel-control-next {
+        width: 8%;
+    }
+    
+    .carousel-control-prev {
+        left: -20px;
+    }
+    
+    .carousel-control-next {
+        right: -20px;
+    }
+}
